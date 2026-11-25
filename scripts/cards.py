@@ -251,7 +251,7 @@ def nebitula() -> str:
     for li, line in enumerate(wrap(body, 52)):
         b.append(f'<text x="28" y="{252 + li * 20}" fill="#cfc4ee" font-size="13.5">{escape(line)}</text>')
     chips(b, 28, 362, ["TypeScript", "three.js", "Rust", "Bevy", "Blender"], PINK)
-    b.append(f'<text x="{PW - 28}" y="410" fill="{PINK}" font-size="13" text-anchor="end">github.com/NeBITula ▸</text>')
+    b.append(f'<text x="{PW - 28}" y="410" fill="{PINK}" font-size="13" text-anchor="end">nebitula.itch.io ▸</text>')
     b.append(tail)
     return svg(PW, PH, "".join(b), css, "NeBITula Games: dozens of AI-built game prototypes")
 

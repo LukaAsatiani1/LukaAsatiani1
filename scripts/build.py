@@ -425,8 +425,14 @@ def main() -> None:
         print(f"{name:14} {len(data) / 1024:6.1f} KB")
     play = ROOT / "play"
     play.mkdir(exist_ok=True)
-    (play / "index.html").write_text(play_page(), encoding="utf-8")
+    page = play_page()
+    (play / "index.html").write_text(page, encoding="utf-8")
     print("play/index.html written")
+    # the game also lives in its own public repo, served by GitHub Pages
+    game_repo = ROOT.parent / "touch-the-grass"
+    if game_repo.is_dir():
+        (game_repo / "index.html").write_text(page, encoding="utf-8")
+        print("touch-the-grass/index.html written")
 
 
 if __name__ == "__main__":
